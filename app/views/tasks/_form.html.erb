@@ -1,0 +1,15 @@
+<%= turbo_frame_tag task do %>
+  <div class="border border-black rounded-md p-4 space-y-2">
+    <%= form_with(model: [project, task]) do |form| %>
+      <div class="mb-2">
+        <%= form.label :name, "Name :", class: "font-semibold" %>
+        <%= form.text_field :name, class: "mt-1 w-full border border-gray-300 rounded-md px-3 py-2" %>
+      </div>
+
+      <div class="flex items-center space-x-3">      
+        <%= form.submit "Save", class: "btn bg-gray-100 border border-black rounded-md px-2 py-1" %>
+        <%= link_to "Back", project_task_path(project: project, task: task), class: "btn bg-gray-100 border border-black rounded-md px-2 py-1" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

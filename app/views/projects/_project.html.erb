@@ -1,0 +1,15 @@
+<%= turbo_frame_tag project do %>
+	<div class="border border-black rounded-md p-4 space-y-2">
+		<div>			
+			<%= link_to project_tasks_path(project), data: { turbo_frame: "tasks_list" } do %>
+				<span class="text-lg font-semibold">
+					<%= project.name %>
+				</span>
+			<% end %>
+		</div>
+
+		<div>
+			<%= link_to "Delete", project_path(project), data: { turbo_method: "delete", turbo_confirm: "Are you sure?" }, class: "btn bg-red-400 rounded-md px-2 py-1 text-white" %>
+		</div>
+	</div>
+<% end %>

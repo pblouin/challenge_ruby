@@ -1,0 +1,4 @@
+development:
+  expire_tasks:
+    class: ExpireTasksJob
+    schedule: "*/15 * * * *"  # Every 15 minutes

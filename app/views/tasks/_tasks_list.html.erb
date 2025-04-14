@@ -1,0 +1,23 @@
+<%= turbo_frame_tag "tasks_list" do %>
+  <div class="space-y-3">
+    <div>
+      <span class="text-lg font-semibold">
+        Project : <%= project.name %>
+      </span>
+    </div>
+
+    <div>      
+      <span class="text-lg font-semibold">
+        Tasks : (<%= tasks.count %>)
+      </span>
+    </div>
+
+    <% if tasks.any? %>
+      <% tasks.each do |task| %>
+        <%= render partial: "tasks/task", locals: { project: project, task: task } %>
+      <% end %>
+    <% else %>
+      <span>No tasks for this project.</span>
+    <% end %>
+  </div>
+<% end %>

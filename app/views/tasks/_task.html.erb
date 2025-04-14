@@ -1,0 +1,17 @@
+<%= turbo_frame_tag task do %>
+	<div class="border border-black rounded-md p-4 space-y-2">
+		<div>
+			<span class="font-semibold">Task <%= task.id %> : </span>
+			<span><%= task.name %></span>
+		</div>
+
+		<div>
+			<span class="text-sm italic">Expiration : <%= task.expires_at.strftime("%A %d %B %Y, %H:%M") %></span>
+		</div>
+
+		<div class="flex items-center space-x-3">
+			<%= link_to "Edit", edit_project_task_path(project, task), class: "btn bg-gray-100 border border-black rounded-md px-2 py-1" %>
+			<%= link_to "Delete", project_task_path(project, task), data: { turbo_method: "delete", turbo_confirm: "Are you sure?" }, class: "btn bg-red-400 rounded-md px-2 py-1 text-white" %>
+		</div>
+	</div>
+<% end %>

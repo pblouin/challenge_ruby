@@ -1,0 +1,20 @@
+<%= turbo_stream_from "tasks" %>
+<%= turbo_stream_from "projects" %>
+
+<div class="flex flex-row space-x-10">
+	<div class="space-y-3">
+		<div class="text-lg font-semibold">Projects (<%= @projects.count %>)</div>
+
+		<div id="projects" class="space-y-3">
+			<% @projects.each do |project| %>
+				<%= render partial: "projects/project", locals: { project: project } %>
+			<% end %>
+		</div>
+	</div>
+	
+	<%= turbo_frame_tag "tasks_list" do %>
+    <span class="text-lg font-semibold">
+      Tasks : No project selected
+    </span>
+	<% end %>
+</div>
